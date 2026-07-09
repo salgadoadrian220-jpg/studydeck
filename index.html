@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#f5f3ee">
+<meta name="description" content="StudyDeck - your student study companion for class schedule, tasks, materials and AI-powered review.">
+<title>StudyDeck</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="StudyDeck">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- ====== HEADER ====== -->
+<header class="app-header">
+  <div class="brand">
+    <div class="logo-mark">SD</div>
+    <div>
+      <h1>StudyDeck</h1>
+      <span class="tagline">Your study, organized.</span>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button id="btnTheme" class="icon-btn" title="Toggle theme">◐</button>
+  </div>
+</header>
+
+<!-- ====== DAILY NUDGE ====== -->
+<div id="dailyNudge" class="nudge hidden">
+  <span id="nudgeText"></span>
+  <button class="nudge-close" id="nudgeClose">×</button>
+</div>
+
+<!-- ====== MAIN CONTENT (one view at a time) ====== -->
+<main id="mainView">
+  <!-- VIEWS INJECTED BY JS -->
+</main>
+
+<!-- ====== BOTTOM NAV ====== -->
+<nav class="bottom-nav">
+  <button class="nav-btn active" data-route="today">   <span class="ic">◉</span><span>Today</span></button>
+  <button class="nav-btn"        data-route="schedule"><span class="ic">▦</span><span>Schedule</span></button>
+  <button class="nav-btn"        data-route="tasks">   <span class="ic">✓</span><span>Tasks</span></button>
+  <button class="nav-btn"        data-route="library"><span class="ic">❒</span><span>Library</span></button>
+  <button class="nav-btn"        data-route="review">  <span class="ic">◈</span><span>Review</span></button>
+</nav>
+
+<!-- ====== MODAL ROOT ====== -->
+<div id="modalRoot"></div>
+
+<!-- ====== TOAST ====== -->
+<div id="toast" class="toast hidden"></div>
+
+<script src="js/db.js"></script>
+<script src="js/review.js"></script>
+<script src="js/views.js"></script>
+<script src="js/app.js"></script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    });
+  }
+</script>
+</body>
+</html>
